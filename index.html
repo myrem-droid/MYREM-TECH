@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MYREM TECH | Tecnología y soluciones digitales</title>
+
+    <meta name="description" content="MYREM TECH. Reparación de celulares, desarrollo web y soluciones tecnológicas.">
+
+    <meta name="theme-color" content="#080b0a">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #080b0a;
+            --bg-secondary: #0d1210;
+            --card: #111815;
+            --card-hover: #17211c;
+
+            --green: #9cff6b;
+            --green-dark: #5fbd40;
+
+            --text: #f0f5f1;
+            --muted: #8c9a91;
+
+            --border: rgba(156, 255, 107, 0.12);
+
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+
+            font-family: "Inter", sans-serif;
+
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: 0 auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(8, 11, 10, 0.88);
+            backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-content {
+            height: 76px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .logo-symbol {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--green);
+            color: #071006;
+
+            border-radius: 11px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-text {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.7px;
+        }
+
+        .logo-text span {
+            color: var(--green);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--green);
+        }
+
+        .nav-contact {
+            padding: 11px 17px;
+
+            border: 1px solid var(--border);
+            border-radius: 10px;
+
+            color: var(--green) !important;
+        }
+
+        .menu-button {
+            display: none;
+
+            background: none;
+            border: none;
+
+            color: var(--text);
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            position: relative;
+
+            padding: 115px 0 105px;
+
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+            height: 600px;
+
+            top: -220px;
+            right: -100px;
+
+            background: radial-gradient(
+                circle,
+                rgba(95, 189, 64, 0.12),
+                transparent 70%
+            );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+
+            align-items: center;
+            gap: 60px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 13px;
+
+            background: rgba(156, 255, 107, 0.06);
+            border: 1px solid var(--border);
+
+            border-radius: 100px;
+
+            color: var(--green);
+
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            background: var(--green);
+            border-radius: 50%;
+
+            box-shadow: 0 0 12px var(--green);
+        }
+
+        .hero h1 {
+            margin-top: 27px;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.04;
+            letter-spacing: -4px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero-description {
+            max-width: 490px;
+
+            margin-top: 25px;
+
+            color: var(--muted);
+
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 15px 22px;
+
+            border-radius: 12px;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .button-primary {
+            background: var(--green);
+            color: #081006;
+        }
+
+        .button-primary:hover {
+            background: #b6ff91;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(156, 255, 107, 0.12);
+        }
+
+        .button-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+        }
+
+        .button-secondary:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* HERO VISUAL */
+
+        .hero-visual {
+            position: relative;
+
+            min-height: 390px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .visual-glow {
+            position: absolute;
+
+            width: 320px;
+            height: 320px;
+
+            background: radial-gradient(
+                circle,
+                rgba(156, 255, 107, 0.13),
+                transparent 70%
+            );
+
+            filter: blur(20px);
+        }
+
+        .visual-card {
+            position: relative;
+            z-index: 2;
+
+            width: 100%;
+            max-width: 380px;
+
+            padding: 27px;
+
+            background: linear-gradient(
+                145deg,
+                #17201b,
+                #0c110e
+            );
+
+            border: 1px solid rgba(156, 255, 107, 0.15);
+
+            border-radius: 24px;
+
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
+
+            transform: rotate(-2deg);
+        }
+
+        .visual-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-bottom: 22px;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .visual-label {
+            color: var(--muted);
+
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .visual-version {
+            color: var(--green);
+            font-size: 11px;
+        }
+
+        .visual-code {
+            margin-top: 25px;
+
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 2.2;
+        }
+
+        .code-muted {
+            color: #63766a;
+        }
+
+        .code-green {
+            color: var(--green);
+        }
+
+        .code-white {
+            color: #e3eee6;
+        }
+
+        .visual-progress {
+            height: 5px;
+
+            margin-top: 25px;
+
+            background: #202c24;
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+        .visual-progress span {
+            display: block;
+
+            width: 78%;
+            height: 100%;
+
+            background: var(--green);
+            border-radius: 10px;
+        }
+
+        .visual-footer {
+            display: flex;
+            justify-content: space-between;
+
+            margin-top: 13px;
+
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .floating-badge {
+            position: absolute;
+            z-index: 3;
+
+            padding: 13px 17px;
+
+            background: #121a15;
+
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            color: var(--green);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .badge-one {
+            top: 50px;
+            right: -10px;
+        }
+
+        .badge-two {
+            bottom: 45px;
+            left: -10px;
+        }
+
+        /* STATS */
+
+        .stats {
+            padding: 28px 0;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .stat span {
+            display: block;
+
+            margin-top: 7px;
+
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* SECTION */
+
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .section {
+            padding: 105px 0;
+        }
+
+        .section-heading {
+            max-width: 600px;
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            color: var(--green);
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            margin-top: 16px;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(32px, 4vw, 48px);
+            letter-spacing: -2px;
+            line-height: 1.15;
+        }
+
+        .section-heading p {
+            margin-top: 18px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            position: relative;
+
+            padding: 34px;
+
+            background: var(--card);
+
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius);
+
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            background: var(--card-hover);
+
+            border-color: var(--border);
+
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(156, 255, 107, 0.08);
+
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            color: var(--green);
+
+            font-size: 23px;
+        }
+
+        .service-card h3 {
+            margin-top: 26px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 23px;
+        }
+
+        .service-card p {
+            margin-top: 14px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            margin-top: 26px;
+
+            color: var(--green);
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* CATALOG */
+
+        .catalog-section {
+            background: var(--bg-secondary);
+        }
+
+        .catalog-box {
+            padding: 55px 30px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(156, 255, 107, 0.04),
+                rgba(156, 255, 107, 0.01)
+            );
+
+            border: 1px dashed rgba(156, 255, 107, 0.2);
+            border-radius: 24px;
+
+            text-align: center;
+        }
+
+        .catalog-symbol {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin: 0 auto 24px;
+
+            background: rgba(156, 255, 107, 0.08);
+
+            border-radius: 20px;
+
+            color: var(--green);
+            font-size: 28px;
+        }
+
+        .catalog-box h3 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 25px;
+        }
+
+        .catalog-box p {
+            max-width: 450px;
+
+            margin: 15px auto 0;
+
+            color: var(--muted);
+
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .catalog-status {
+            display: inline-block;
+
+            margin-top: 25px;
+            padding: 9px 15px;
+
+            background: rgba(156, 255, 107, 0.07);
+
+            border-radius: 100px;
+
+            color: var(--green);
+
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 70px;
+
+            align-items: center;
+        }
+
+        .about-visual {
+            min-height: 290px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+            border-radius: 24px;
+        }
+
+        .about-logo {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 60px;
+            font-weight: 800;
+            letter-spacing: -5px;
+        }
+
+        .about-logo span {
+            color: var(--green);
+        }
+
+        .about-content h2 {
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 38px;
+            letter-spacing: -2px;
+        }
+
+        .about-content p {
+            margin-top: 20px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        .value-tag {
+            padding: 10px 13px;
+
+            background: var(--card);
+
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 9px;
+
+            color: #c5d0c8;
+
+            font-size: 11px;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            padding: 85px 0;
+        }
+
+        .contact-box {
+            position: relative;
+
+            padding: 65px 40px;
+
+            background: linear-gradient(
+                135deg,
+                #17251a,
+                #0d130f
+            );
+
+            border: 1px solid var(--border);
+            border-radius: 26px;
+
+            text-align: center;
+
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: "";
+
+            position: absolute;
+
+            width: 400px;
+            height: 400px;
+
+            top: -250px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            background: radial-gradient(
+                circle,
+                rgba(156, 255, 107, 0.12),
+                transparent 70%
+            );
+        }
+
+        .contact-box h2 {
+            position: relative;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(32px, 5vw, 48px);
+            letter-spacing: -2px;
+        }
+
+        .contact-box p {
+            position: relative;
+
+            max-width: 480px;
+
+            margin: 20px auto 30px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .contact-box .button {
+            position: relative;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 0;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-copy {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .footer-brand {
+            color: var(--green);
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .hero {
+                padding: 85px 0 70px;
+            }
+
+            .hero-visual {
+                min-height: 350px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2.5px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .about-visual {
+                min-height: 220px;
+            }
+
+            .about-logo {
+                font-size: 50px;
+            }
+
+            .about-content h2 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .nav-content {
+                height: 68px;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+
+                top: 68px;
+                left: 0;
+                right: 0;
+
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+
+                padding: 15px 5% 22px;
+
+                background: #0b100d;
+
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 15px 0;
+            }
+
+            .nav-contact {
+                text-align: center;
+                margin-top: 8px;
+            }
+
+            .hero {
+                padding: 65px 0 55px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .button {
+                width: 100%;
+            }
+
+            .hero-visual {
+                min-height: 320px;
+            }
+
+            .visual-card {
+                padding: 22px;
+            }
+
+            .badge-one {
+                right: -3px;
+                top: 25px;
+            }
+
+            .badge-two {
+                left: -3px;
+                bottom: 25px;
+            }
+
+            .stats-grid {
+                gap: 15px;
+            }
+
+            .stat strong {
+                font-size: 20px;
+            }
+
+            .stat span {
+                font-size: 10px;
+                line-height: 1.5;
+            }
+
+            .section {
+                padding: 75px 0;
+            }
+
+            .section-heading {
+                margin-bottom: 32px;
+            }
+
+            .section-heading h2 {
+                font-size: 34px;
+                letter-spacing: -1.5px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                padding: 27px;
+            }
+
+            .catalog-box {
+                padding: 40px 22px;
+            }
+
+            .catalog-box h3 {
+                font-size: 22px;
+            }
+
+            .contact-box {
+                padding: 48px 22px;
+            }
+
+            .contact-box h2 {
+                font-size: 34px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <a href="#inicio" class="logo">
+
+                <div class="logo-symbol">
+                    M
+                </div>
+
+                <div class="logo-text">
+                    MYREM<span>TECH</span>
+                </div>
+
+            </a>
+
+            <button
+                class="menu-button"
+                id="menuButton"
+                aria-label="Abrir menú"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+
+                <a href="#inicio">Inicio</a>
+
+                <a href="#servicios">Servicios</a>
+
+                <a href="#catalogo">Catálogo</a>
+
+                <a href="#nosotros">Nosotros</a>
+
+                <a href="#contacto" class="nav-contact">
+                    Contactar
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <div class="eyebrow">
+
+                        <span class="status-dot"></span>
+
+                        Tecnología · Reparación · Desarrollo
+
+                    </div>
+
+                    <h1>
+                        Tecnología<br>
+                        para un mundo<br>
+                        <span>más inteligente.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Soluciones tecnológicas, reparación de dispositivos
+                        y desarrollo digital. Transformamos ideas y problemas
+                        en soluciones funcionales.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#servicios" class="button button-primary">
+
+                            Explorar servicios
+
+                            <span>↗</span>
+
+                        </a>
+
+                        <a href="#contacto" class="button button-secondary">
+
+                            Contactar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="floating-badge badge-one">
+                        ⚡ MYREM SYSTEMS
+                    </div>
+
+                    <div class="visual-card">
+
+                        <div class="visual-header">
+
+                            <span class="visual-label">
+                                DIGITAL WORKSPACE
+                            </span>
+
+                            <span class="visual-version">
+                                v1.0
+                            </span>
+
+                        </div>
+
+                        <div class="visual-code">
+
+                            <div class="code-muted">
+                                // MYREM TECH
+                            </div>
+
+                            <div>
+                                <span class="code-green">const</span>
+                                <span class="code-white"> future = {</span>
+                            </div>
+
+                            <div>
+                                &nbsp;&nbsp;<span class="code-green">technology</span>:
+                                <span class="code-white">"accessible"</span>,
+                            </div>
+
+                            <div>
+                                &nbsp;&nbsp;<span class="code-green">solutions</span>:
+                                <span class="code-white">"smart"</span>,
+                            </div>
+
+                            <div>
+                                &nbsp;&nbsp;<span class="code-green">innovation</span>:
+                                <span class="code-white">true</span>
+                            </div>
+
+                            <div class="code-white">
+                                };
+                            </div>
+
+                            <br>
+
+                            <div class="code-green">
+                                // SYSTEM READY_
+                            </div>
+
+                        </div>
+
+                        <div class="visual-progress">
+                            <span></span>
+                        </div>
+
+                        <div class="visual-footer">
+
+                            <span>MYREM CORE</span>
+
+                            <span>ONLINE</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-badge badge-two">
+                        ● DIGITAL SOLUTIONS
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="container stats-grid">
+
+                <div class="stat">
+
+                    <strong>01</strong>
+
+                    <span>Soluciones tecnológicas</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>02</strong>
+
+                    <span>Reparación y desarrollo</span>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>∞</strong>
+
+                    <span>Ideas por desarrollar</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SERVICES -->
+
+        <section class="section" id="servicios">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-tag">
+                        Lo que hacemos
+                    </span>
+
+                    <h2>
+                        Tecnología que<br>
+                        resuelve problemas.
+                    </h2>
+
+                    <p>
+                        Trabajamos en soluciones prácticas para dispositivos,
+                        negocios y proyectos digitales.
+                    </p>
+
+                </div>
+
+
+                <div class="services-grid">
+
+                    <article class="service-card reveal">
+
+                        <div class="service-icon">
+                            ◈
+                        </div>
+
+                        <h3>Reparación tecnológica</h3>
+
+                        <p>
+                            Mantenimiento y reparación de dispositivos.
+                            Trabajamos para recuperar su funcionamiento
+                            y extender su vida útil.
+                        </p>
+
+                        <a href="#catalogo" class="service-link">
+
+                            Ver servicios
+
+                            <span>→</span>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div class="service-icon">
+                            ⌘
+                        </div>
+
+                        <h3>Desarrollo web</h3>
+
+                        <p>
+                            Creamos páginas web modernas para negocios,
+                            emprendimientos y proyectos personales.
+                        </p>
+
+                        <a href="#catalogo" class="service-link">
+
+                            Ver servicios
+
+                            <span>→</span>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div class="service-icon">
+                            ⚙
+                        </div>
+
+                        <h3>Soluciones digitales</h3>
+
+                        <p>
+                            Herramientas digitales, sistemas sencillos
+                            y soluciones personalizadas para mejorar
+                            procesos.
+                        </p>
+
+                        <a href="#contacto" class="service-link">
+
+                            Consultar
+
+                            <span>→</span>
+
+                        </a>
+
+                    </article>
+
+
+                    <article class="service-card reveal">
+
+                        <div class="service-icon">
+                            ✳
+                        </div>
+
+                        <h3>Proyectos tecnológicos</h3>
+
+                        <p>
+                            Exploramos nuevas ideas, prototipos y
+                            herramientas que combinan programación
+                            y tecnología.
+                        </p>
+
+                        <a href="#contacto" class="service-link">
+
+                            Conocer más
+
+                            <span>→</span>
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATALOG -->
+
+        <section class="section catalog-section" id="catalogo">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-tag">
+                        Catálogo
+                    </span>
+
+                    <h2>
+                        Encuentra la<br>
+                        solución que necesitas.
+                    </h2>
+
+                    <p>
+                        Estamos preparando nuestro catálogo de servicios
+                        y soluciones tecnológicas.
+                    </p>
+
+                </div>
+
+
+                <div class="catalog-box reveal">
+
+                    <div class="catalog-symbol">
+                        ◇
+                    </div>
+
+                    <h3>Estamos preparando algo nuevo.</h3>
+
+                    <p>
+                        Próximamente podrás explorar nuestros servicios,
+                        conocer sus características y solicitar una
+                        cotización personalizada.
+                    </p>
+
+                    <div class="catalog-status">
+                        Catálogo en desarrollo
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="section" id="nosotros">
+
+            <div class="container about-grid">
+
+                <div class="about-visual reveal">
+
+                    <div class="about-logo">
+                        MYREM<span>.</span>
+                    </div>
+
+                </div>
+
+
+                <div class="about-content reveal">
+
+                    <span class="section-tag">
+                        Sobre MYREM
+                    </span>
+
+                    <h2>
+                        Construimos soluciones.
+                        No solo tecnología.
+                    </h2>
+
+                    <p>
+                        MYREM TECH nace de la pasión por la tecnología,
+                        la programación y la innovación.
+
+                        Nuestro objetivo es ofrecer soluciones accesibles,
+                        funcionales y modernas para personas y negocios.
+                    </p>
+
+                    <p>
+                        Desde la reparación de dispositivos hasta el
+                        desarrollo de experiencias digitales, buscamos
+                        convertir cada desafío en una oportunidad.
+                    </p>
+
+                    <div class="about-values">
+
+                        <span class="value-tag">
+                            Tecnología
+                        </span>
+
+                        <span class="value-tag">
+                            Innovación
+                        </span>
+
+                        <span class="value-tag">
+                            Desarrollo
+                        </span>
+
+                        <span class="value-tag">
+                            Soluciones
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+
+        <section class="contact-section" id="contacto">
+
+            <div class="container">
+
+                <div class="contact-box reveal">
+
+                    <span class="section-tag">
+                        Contacto
+                    </span>
+
+                    <h2>
+                        ¿Tienes un proyecto<br>
+                        en mente?
+                    </h2>
+
+                    <p>
+                        Cuéntanos qué necesitas. Podemos ayudarte
+                        a encontrar una solución tecnológica para
+                        tu dispositivo, negocio o proyecto.
+                    </p>
+
+                    <a
+                        href="https://wa.me/569XXXXXXXX"
+                        class="button button-primary"
+                        id="whatsappButton"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        Contactar por WhatsApp
+
+                        <span>↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container footer-content">
+
+            <div class="footer-brand">
+                MYREM TECH
+            </div>
+
+            <div class="footer-copy">
+
+                © <span id="year"></span> MYREM TECH.
+
+                Tecnología con propósito.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // AÑO AUTOMÁTICO
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // MENÚ MÓVIL
+
+        const menuButton = document.getElementById("menuButton");
+
+        const navLinks = document.getElementById("navLinks");
+
+
+        menuButton.addEventListener("click", () => {
+
+            const isActive = navLinks.classList.toggle("active");
+
+            menuButton.setAttribute(
+                "aria-expanded",
+                isActive
+            );
+
+            menuButton.textContent = isActive ? "✕" : "☰";
+
+        });
+
+
+        // CERRAR MENÚ AL SELECCIONAR
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                menuButton.textContent = "☰";
+
+            });
+
+        });
+
+
+        // ANIMACIONES AL HACER SCROLL
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+        revealElements.forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+
+        // AVISO PARA CONFIGURAR WHATSAPP
+
+        const whatsappButton = document.getElementById(
+            "whatsappButton"
+        );
+
+
+        whatsappButton.addEventListener("click", event => {
+
+            if (whatsappButton.href.includes("XXXXXXXX")) {
+
+                event.preventDefault();
+
+                alert(
+                    "Próximamente podrás contactar con MYREM TECH por WhatsApp."
+                );
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
