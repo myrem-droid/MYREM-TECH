@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYREM TECH | Catálogo de soluciones digitales</title>
+<meta name="description" content="Desarrollo web, automatizaciones, micro apps y sistemas digitales personalizados para negocios y emprendedores.">
+<meta name="theme-color" content="#f7f8f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f4;--white:#fff;--blue:#315eaa;--blue-dark:#244982;--blue-light:#eaf1ff;--green:#d9f5b8;--green-dark:#477b2e;--text:#202b3b;--muted:#687587;--border:#e5e9ee;--radius:22px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+header{position:sticky;top:0;z-index:100;background:rgba(247,248,244,.95);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:14px;font:800 23px Manrope}
+.logo-name{font:800 19px Manrope;letter-spacing:-.7px}.logo-name span{color:var(--blue)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{color:var(--muted);font-size:13px;font-weight:700}.nav-links a:hover{color:var(--blue)}
+.nav-links .nav-cta{padding:12px 18px;background:var(--blue);color:#fff;border-radius:12px}
+.menu-button{display:none;border:0;background:none;color:var(--text);font-size:27px;cursor:pointer}
+.hero{padding:78px 0 65px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:55px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;background:var(--green);color:#355725;border-radius:100px;font-size:12px;font-weight:800}
+h1,h2,h3{font-family:Manrope,sans-serif}
+.hero h1{margin-top:22px;font-size:clamp(40px,5.3vw,65px);line-height:1.08;letter-spacing:-2.8px}
+.hero h1 span{color:var(--blue)}
+.hero-description{max-width:560px;margin-top:21px;color:var(--muted);font-size:16px;line-height:1.8}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:13px;font-size:14px;font-weight:800;transition:.2s}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.btn-secondary{background:#fff;border:1px solid var(--border);color:var(--text)}.btn-secondary:hover{border-color:var(--blue);color:var(--blue)}
+.hero-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.7}
+.hero-art{min-height:340px;display:grid;place-items:center;position:relative}
+.art-circle{position:absolute;width:310px;height:310px;border-radius:50%;background:#e5edff}
+.art-window{position:relative;z-index:2;width:min(330px,90%);padding:20px;background:#fff;border:1px solid #e8edf5;border-radius:24px;box-shadow:0 25px 70px #2d4d821f;transform:rotate(-3deg)}
+.window-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:800}
+.window-content{margin-top:16px;padding:23px 17px;background:#edf3ff;border-radius:17px}
+.window-content .emoji{font-size:42px}.window-content h3{margin-top:12px;font-size:18px}.window-content p{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.6}
+.window-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.window-tags span{padding:7px 9px;background:#fff;border-radius:8px;color:var(--blue);font-size:10px;font-weight:800}
+.float-tag{position:absolute;z-index:3;padding:12px 15px;background:#fff;border:1px solid var(--border);border-radius:13px;box-shadow:0 12px 35px #283c5a14;font-size:12px;font-weight:800}
+.float-one{top:35px;right:0}.float-two{bottom:32px;left:0}
+.trust{padding:24px 0;background:#fff;border-block:1px solid var(--border)}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:11px}.trust-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--blue-light);border-radius:11px;font-size:17px}
+.trust-item strong{display:block;font-size:12px}.trust-item span{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+.section{padding:78px 0;scroll-margin-top:90px}
+.section-heading{max-width:690px;margin-bottom:35px}
+.section-label{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.section-heading h2{margin-top:12px;font-size:clamp(30px,4vw,44px);line-height:1.2;letter-spacing:-1.5px}
+.section-heading p{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.8}
+.category-nav{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px}
+.category-nav a{padding:10px 13px;background:#fff;border:1px solid var(--border);border-radius:100px;color:#526176;font-size:12px;font-weight:800;transition:.2s}
+.category-nav a:hover{background:var(--blue-light);border-color:#d7e3fa;color:var(--blue)}
+.catalog-section{padding:65px 0;border-top:1px solid var(--border);scroll-margin-top:88px}
+.catalog-section:nth-of-type(even){background:#fff}
+.catalog-head{display:flex;align-items:flex-start;gap:17px;margin-bottom:28px}
+.category-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:var(--blue-light);border-radius:16px;font-size:24px}
+.catalog-head h2{font-size:clamp(25px,3vw,34px);letter-spacing:-1px}.catalog-head p{margin-top:9px;color:var(--muted);font-size:14px;line-height:1.7;max-width:700px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{display:flex;flex-direction:column;padding:24px;background:#fff;border:1px solid var(--border);border-radius:19px;transition:.22s}
+.catalog-section:nth-of-type(even) .service-card{background:var(--bg)}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 16px 40px #283c5a0d;border-color:#d4dfef}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.service-level{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.price{margin-top:14px;font:800 26px Manrope;letter-spacing:-1px}.price small{font:600 11px "DM Sans";color:var(--muted);letter-spacing:0}
+.service-card h3{margin-top:10px;font-size:18px;line-height:1.35}
+.service-card .description{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.7}
+.feature-list{list-style:none;margin:16px 0 20px;display:grid;gap:8px}
+.feature-list li{position:relative;padding-left:19px;color:#526176;font-size:12px;line-height:1.55}
+.feature-list li:before{content:"✓";position:absolute;left:0;color:var(--green-dark);font-weight:900}
+.card-fit{margin-top:auto;padding-top:12px;border-top:1px solid var(--border);color:var(--muted);font-size:11px;line-height:1.6}
+.card-fit strong{color:var(--text)}
+.card-link{display:flex;align-items:center;justify-content:center;margin-top:16px;padding:12px 14px;background:var(--blue);color:#fff;border-radius:11px;font-size:12px;font-weight:800;transition:.2s}
+.card-link:hover{background:var(--blue-dark)}
+.note-box{margin-top:25px;padding:20px 22px;background:#f0f5e9;border:1px solid #e2ecd7;border-radius:16px;color:#526176;font-size:12px;line-height:1.8}
+.note-box strong{color:#355725}
+.process{background:#edf3ff}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.step{padding:22px;background:#ffffffc9;border:1px solid #dfe8f7;border-radius:17px}
+.step-num{width:34px;height:34px;display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:10px;font-weight:800;font-size:12px}
+.step h3{margin-top:16px;font-size:16px}.step p{margin-top:9px;color:var(--muted);font-size:12px;line-height:1.7}
+.policy-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.policy-card{padding:24px;background:#fff;border:1px solid var(--border);border-radius:18px}
+.policy-card h3{font-size:17px}.policy-card p{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.8}
+.contact{padding:65px 0 85px}
+.contact-box{padding:55px 25px;background:var(--blue);color:#fff;border-radius:26px;text-align:center}
+.contact-box .section-label{color:#d7e5ff}.contact-box h2{margin-top:13px;font-size:clamp(30px,4.5vw,45px);letter-spacing:-1.5px}
+.contact-box p{max-width:540px;margin:15px auto 25px;color:#e0eaff;font-size:14px;line-height:1.8}
+.contact-box .btn{background:#fff;color:var(--blue)}.contact-box .btn:hover{background:var(--green)}
+footer{padding:25px 0;background:#fff;border-top:1px solid var(--border)}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:16px}.footer-brand{font:800 14px Manrope}.footer-copy{color:var(--muted);font-size:11px}
+.reveal{opacity:0;transform:translateY(15px);transition:.5s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+@media(max-width:950px){.hero-grid{grid-template-columns:1fr .8fr;gap:25px}.service-grid{grid-template-columns:repeat(2,1fr)}.steps-grid{grid-template-columns:repeat(2,1fr)}.nav-links{gap:15px}.nav-links a{font-size:12px}}
+@media(max-width:700px){.nav{height:67px}.menu-button{display:block}.nav-links{position:absolute;top:67px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 5% 20px;background:var(--bg);border-bottom:1px solid var(--border)}.nav-links.active{display:flex}.nav-links a{padding:14px 0;font-size:14px}.nav-links .nav-cta{text-align:center;margin-top:7px;padding:13px}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr;gap:15px}.hero h1{font-size:43px;letter-spacing:-2px}.hero-description{font-size:14px}.hero-actions{flex-direction:column}.btn{width:100%}.hero-art{min-height:310px}.art-circle{width:260px;height:260px}.art-window{width:280px}.float-one{right:0;top:15px}.float-two{left:0;bottom:14px}.trust-grid{grid-template-columns:1fr;gap:15px}.trust-item{justify-content:flex-start}.section{padding:60px 0}.section-heading h2{font-size:32px}.catalog-section{padding:50px 0}.service-grid,.steps-grid,.policy-grid{grid-template-columns:1fr}.service-card{padding:22px}.catalog-head{gap:12px}.category-icon{width:44px;height:44px;flex-basis:44px;border-radius:13px;font-size:21px}.catalog-head h2{font-size:26px}.category-nav{gap:7px}.category-nav a{font-size:11px;padding:9px 11px}.contact-box{padding:42px 20px}.footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo" aria-label="MYREM TECH inicio"><div class="logo-icon">M</div><div class="logo-name">MYREM <span>TECH</span></div></a>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#proceso">Cómo trabajamos</a><a href="#condiciones">Condiciones</a><a href="#contacto" class="nav-cta">Cotizar proyecto</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="pill">✦ Soluciones digitales a tu medida</span>
+      <h1>Tu idea puede convertirse en <span>algo digital.</span></h1>
+      <p class="hero-description">Creamos páginas web, automatizaciones, micro aplicaciones y herramientas digitales para ayudar a personas y negocios a trabajar de forma más simple.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#catalogo">Explorar servicios ↓</a><a class="btn btn-secondary" href="#contacto">Cotizar una idea</a></div>
+      <p class="hero-note">No necesitas saber de programación. Te explicamos las opciones en palabras sencillas y te ayudamos a elegir.</p>
+    </div>
+    <div class="hero-art" aria-label="Ilustración de soluciones digitales">
+      <div class="art-circle"></div><div class="float-tag float-one">⚡ Automatizaciones</div>
+      <div class="art-window"><div class="window-top"><span>MYREM TECH</span><span>● ● ●</span></div><div class="window-content"><div class="emoji">💡</div><h3>Una solución para tu idea</h3><p>Webs, herramientas y procesos digitales creados para lo que necesitas.</p><div class="window-tags"><span>WEB</span><span>MICRO APPS</span><span>SMART TOOLS</span></div></div></div>
+      <div class="float-tag float-two">💻 Desarrollo web</div>
+    </div>
+  </div>
+</section>
+<section class="trust"><div class="container trust-grid">
+  <div class="trust-item"><div class="trust-icon">💬</div><div><strong>Atención directa</strong><span>Conversamos contigo</span></div></div>
+  <div class="trust-item"><div class="trust-icon">🧩</div><div><strong>Soluciones personalizadas</strong><span>Según tu necesidad</span></div></div>
+  <div class="trust-item"><div class="trust-icon">📱</div><div><strong>Diseño adaptable</strong><span>Celular y computador</span></div></div>
+</div></section>
+
+<section class="section" id="catalogo">
+<div class="container">
+  <div class="section-heading reveal"><span class="section-label">Catálogo de servicios</span><h2>Encuentra la solución que necesitas.</h2><p>Revisa nuestras categorías y servicios. Los precios son valores iniciales: cada proyecto se confirma con una cotización según sus funciones y alcance.</p></div>
+  <nav class="category-nav" aria-label="Categorías del catálogo">
+    <a href="#web">Desarrollo web</a><a href="#automatizaciones">Automatizaciones</a><a href="#microapps">Micro apps</a><a href="#sistemas">Sistemas</a><a href="#integraciones">Integraciones</a><a href="#mantencion">Mantención</a><a href="#soporte">Soporte</a>
+  </nav>
+</div>
+</section>
+
+<section class="catalog-section" id="web"><div class="container">
+  <div class="catalog-head"><div class="category-icon">🌐</div><div><span class="section-label">Categoría 01</span><h2>Desarrollo web</h2><p>Diseñamos sitios profesionales para presentar tu negocio, mostrar productos o llevar tus servicios a internet.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><div class="card-top"><span class="service-level">Esencial</span></div><div class="price">$39.990 <small>CLP · desde</small></div><h3>Landing page</h3><p class="description">Una página enfocada en presentar un servicio, proyecto o promoción y facilitar el contacto.</p><ul class="feature-list"><li>Una página con secciones organizadas</li><li>Presentación, beneficios y contacto</li><li>Botón de WhatsApp y redes</li><li>Diseño adaptable a móviles</li><li>Publicación en hosting del cliente</li></ul><div class="card-fit"><strong>Ideal para:</strong> profesionales, campañas y emprendimientos nuevos.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20landing%20page." target="_blank" rel="noopener">Consultar este servicio →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">Presencia digital</span></div><div class="price">$49.990 <small>CLP · desde</small></div><h3>Web informativa</h3><p class="description">Una página para que las personas conozcan tu negocio y encuentren fácilmente cómo contactarte.</p><ul class="feature-list"><li>Diseño personalizado</li><li>Información del negocio y servicios</li><li>Horarios y datos de contacto</li><li>WhatsApp y enlaces sociales</li><li>Adaptación móvil y publicación</li></ul><div class="card-fit"><strong>Ideal para:</strong> negocios locales y pequeños servicios.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20web%20informativa." target="_blank" rel="noopener">Consultar este servicio →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">Personal</span></div><div class="price">$49.990 <small>CLP · desde</small></div><h3>Portafolio profesional</h3><p class="description">Presenta tus proyectos, experiencia y habilidades con una presencia online clara.</p><ul class="feature-list"><li>Presentación personal</li><li>Sección de proyectos o trabajos</li><li>Información de contacto</li><li>Enlaces a redes profesionales</li><li>Diseño responsive</li></ul><div class="card-fit"><strong>Ideal para:</strong> estudiantes, creadores y profesionales.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20portafolio." target="_blank" rel="noopener">Consultar este servicio →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">Más completa</span></div><div class="price">$89.990 <small>CLP · desde</small></div><h3>Web multipágina</h3><p class="description">Una web con páginas o secciones separadas para organizar mejor la información.</p><ul class="feature-list"><li>Hasta 5 páginas/secciones principales</li><li>Inicio, servicios, sobre nosotros y contacto</li><li>Navegación y diseño personalizado</li><li>WhatsApp y redes sociales</li><li>Adaptación móvil y publicación</li></ul><div class="card-fit"><strong>Ideal para:</strong> negocios con varios servicios.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20web%20multip%C3%A1gina." target="_blank" rel="noopener">Consultar este servicio →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">Productos</span></div><div class="price">$69.990 <small>CLP · desde</small></div><h3>Catálogo digital</h3><p class="description">Muestra tus productos de manera ordenada y recibe consultas o pedidos.</p><ul class="feature-list"><li>Hasta 20 productos iniciales</li><li>Fotos, nombres y precios</li><li>Categorías básicas</li><li>Consulta por WhatsApp</li><li>Diseño adaptable a móviles</li></ul><div class="card-fit"><strong>Ideal para:</strong> ropa, accesorios y emprendimientos.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20cat%C3%A1logo%20digital." target="_blank" rel="noopener">Consultar este servicio →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">Avanzado</span></div><div class="price">$149.990 <small>CLP · desde</small></div><h3>Web avanzada</h3><p class="description">Un sitio con funciones personalizadas, contenido dinámico o integraciones específicas.</p><ul class="feature-list"><li>Diseño y estructura a medida</li><li>Secciones dinámicas o interactivas</li><li>Formularios personalizados</li><li>Integraciones según necesidad</li><li>Pruebas y publicación</li></ul><div class="card-fit"><strong>Ideal para:</strong> proyectos con requisitos especiales.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20web%20avanzada." target="_blank" rel="noopener">Cotizar proyecto →</a></article>
+    <article class="service-card"><div class="card-top"><span class="service-level">E-commerce</span></div><div class="price">$169.990 <small>CLP · desde</small></div><h3>Tienda online</h3><p class="description">Una tienda para mostrar productos y organizar pedidos por internet.</p><ul class="feature-list"><li>Catálogo y categorías</li><li>Carrito o flujo de pedido</li><li>Registro básico de pedidos</li><li>Panel de productos según alcance</li><li>Diseño adaptable a móviles</li></ul><div class="card-fit"><strong>Nota:</strong> pagos, despacho e inventario avanzado se cotizan aparte.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20tienda%20online." target="_blank" rel="noopener">Cotizar tienda →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="automatizaciones"><div class="container">
+  <div class="catalog-head"><div class="category-icon">⚡</div><div><span class="section-label">Categoría 02</span><h2>Automatizaciones</h2><p>Reduce tareas repetitivas y conecta pasos de un proceso para ahorrar tiempo.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Simple</span><div class="price">$29.990 <small>CLP · desde</small></div><h3>Automatización básica</h3><p class="description">Automatiza una tarea sencilla que hoy haces manualmente.</p><ul class="feature-list"><li>Un flujo de automatización</li><li>Activación por formulario o evento</li><li>Acción o aviso automático</li><li>Configuración y prueba</li></ul><div class="card-fit"><strong>Ejemplo:</strong> recibir y ordenar solicitudes.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20una%20automatizaci%C3%B3n%20b%C3%A1sica." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Proceso conectado</span><div class="price">$59.990 <small>CLP · desde</small></div><h3>Automatización de procesos</h3><p class="description">Conecta varias acciones para gestionar una solicitud o tarea de principio a fin.</p><ul class="feature-list"><li>Flujo de varios pasos</li><li>Registro de información</li><li>Notificaciones o avisos</li><li>Reglas básicas y validaciones</li><li>Pruebas del proceso</li></ul><div class="card-fit"><strong>Ejemplo:</strong> formulario → registro → notificación.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20automatizar%20un%20proceso." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">A medida</span><div class="price">$99.990 <small>CLP · desde</small></div><h3>Automatización avanzada</h3><p class="description">Flujos con más condiciones, pasos o herramientas conectadas.</p><ul class="feature-list"><li>Varias etapas o condiciones</li><li>Conexión entre servicios compatibles</li><li>Procesamiento de información</li><li>Registro y avisos personalizados</li><li>Pruebas y documentación básica</li></ul><div class="card-fit"><strong>Se cotiza</strong> según plataformas y complejidad.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20automatizaci%C3%B3n%20avanzada." target="_blank" rel="noopener">Cotizar flujo →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="microapps"><div class="container">
+  <div class="catalog-head"><div class="category-icon">🧩</div><div><span class="section-label">Categoría 03</span><h2>Micro apps y herramientas</h2><p>Pequeñas aplicaciones web enfocadas en resolver una tarea concreta, accesibles desde el navegador.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Herramienta simple</span><div class="price">$49.990 <small>CLP · desde</small></div><h3>Micro app sencilla</h3><p class="description">Una herramienta interactiva para realizar un cálculo, generar información o facilitar una tarea.</p><ul class="feature-list"><li>Interfaz personalizada</li><li>Una función principal</li><li>Validaciones básicas</li><li>Adaptación móvil</li><li>Entrega y pruebas</li></ul><div class="card-fit"><strong>Ejemplos:</strong> calculadora, conversor o generador.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20micro%20app%20sencilla." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Con datos</span><div class="price">$89.990 <small>CLP · desde</small></div><h3>Micro app con almacenamiento</h3><p class="description">Una herramienta que permite guardar, consultar o editar información.</p><ul class="feature-list"><li>Formularios y listados</li><li>Guardar y consultar datos</li><li>Búsqueda o filtros básicos</li><li>Base de datos según proyecto</li><li>Interfaz de administración simple</li></ul><div class="card-fit"><strong>Ejemplos:</strong> registro, inventario pequeño o control.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20micro%20app%20con%20datos." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Funciones personalizadas</span><div class="price">$139.990 <small>CLP · desde</small></div><h3>Micro app avanzada</h3><p class="description">Una aplicación pequeña con varias pantallas, reglas o funciones conectadas.</p><ul class="feature-list"><li>Varias vistas o módulos</li><li>Lógica personalizada</li><li>Almacenamiento de datos</li><li>Acceso privado si se requiere</li><li>Pruebas y publicación</li></ul><div class="card-fit"><strong>Se cotiza</strong> según alcance y requisitos.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20micro%20app%20avanzada." target="_blank" rel="noopener">Cotizar app →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="sistemas"><div class="container">
+  <div class="catalog-head"><div class="category-icon">🖥️</div><div><span class="section-label">Categoría 04</span><h2>Sistemas web personalizados</h2><p>Herramientas privadas o de administración creadas para organizar operaciones de un negocio.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Administración</span><div class="price">$99.990 <small>CLP · desde</small></div><h3>Panel de administración</h3><p class="description">Administra información desde una interfaz clara y organizada.</p><ul class="feature-list"><li>Panel privado básico</li><li>Crear, editar y consultar registros</li><li>Listados y búsqueda</li><li>Diseño adaptable</li><li>Base de datos según alcance</li></ul><div class="card-fit"><strong>Ejemplos:</strong> productos, clientes o contenido web.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20panel%20de%20administraci%C3%B3n." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Reservas</span><div class="price">$119.990 <small>CLP · desde</small></div><h3>Sistema de reservas</h3><p class="description">Recibe y organiza solicitudes de citas o atención.</p><ul class="feature-list"><li>Formulario de reserva</li><li>Registro de clientes y solicitudes</li><li>Vista de reservas</li><li>Administración básica</li><li>Diseño móvil</li></ul><div class="card-fit"><strong>Opcionales:</strong> calendario sincronizado y recordatorios.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20sistema%20de%20reservas." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Proyecto a medida</span><div class="price">$179.990 <small>CLP · desde</small></div><h3>Sistema de gestión</h3><p class="description">Una herramienta para centralizar información y procesos específicos.</p><ul class="feature-list"><li>Módulos según necesidad</li><li>Gestión de registros</li><li>Panel de control</li><li>Base de datos</li><li>Funciones y permisos acordados</li></ul><div class="card-fit"><strong>Ejemplos:</strong> seguimiento, gestión de servicios o inventario.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20sistema%20de%20gesti%C3%B3n." target="_blank" rel="noopener">Cotizar sistema →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="integraciones"><div class="container">
+  <div class="catalog-head"><div class="category-icon">🔗</div><div><span class="section-label">Categoría 05</span><h2>Integraciones digitales</h2><p>Conectamos tu página o aplicación con herramientas externas compatibles para ampliar sus funciones.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Contacto</span><div class="price">$14.990 <small>CLP · desde</small></div><h3>Integración con WhatsApp</h3><p class="description">Facilita que tus visitantes te contacten o consulten por un producto.</p><ul class="feature-list"><li>Botón o enlace de WhatsApp</li><li>Mensaje predefinido</li><li>Enlace desde productos o servicios</li><li>Configuración y prueba</li></ul><div class="card-fit"><strong>Ideal para:</strong> sitios y catálogos digitales.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20integrar%20WhatsApp." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Datos</span><div class="price">$34.990 <small>CLP · desde</small></div><h3>Conexión con base de datos</h3><p class="description">Permite que una web o app guarde y consulte información.</p><ul class="feature-list"><li>Conexión según plataforma</li><li>Guardar o consultar datos</li><li>Configuración básica</li><li>Prueba de funcionamiento</li></ul><div class="card-fit"><strong>Ejemplos:</strong> formularios, productos o registros.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20conectar%20una%20base%20de%20datos." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Conexiones a medida</span><div class="price">$59.990 <small>CLP · desde</small></div><h3>Integración personalizada</h3><p class="description">Conecta servicios o herramientas para compartir información o activar acciones.</p><ul class="feature-list"><li>Evaluación de compatibilidad</li><li>Configuración de conexión</li><li>Transferencia de datos acordada</li><li>Pruebas básicas</li></ul><div class="card-fit"><strong>Se cotiza</strong> según API, plataforma y alcance.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20una%20integraci%C3%B3n." target="_blank" rel="noopener">Cotizar integración →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="mantencion"><div class="container">
+  <div class="catalog-head"><div class="category-icon">🧰</div><div><span class="section-label">Categoría 06</span><h2>Mantención y mejoras web</h2><p>Actualizamos, mejoramos y damos apoyo técnico a páginas y proyectos existentes.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Cambio puntual</span><div class="price">$9.990 <small>CLP · desde</small></div><h3>Actualización pequeña</h3><p class="description">Un cambio concreto en una web que ya existe.</p><ul class="feature-list"><li>Actualizar texto o imagen</li><li>Modificar datos de contacto</li><li>Pequeño ajuste visual</li><li>Revisión del cambio</li></ul><div class="card-fit"><strong>Alcance:</strong> una tarea pequeña acordada.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20necesito%20un%20ajuste%20peque%C3%B1o%20en%20mi%20web." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Mejora visual</span><div class="price">$29.990 <small>CLP · desde</small></div><h3>Renovación de página</h3><p class="description">Mejora la apariencia y organización de una web existente.</p><ul class="feature-list"><li>Actualización de diseño</li><li>Orden de secciones</li><li>Mejoras para móviles</li><li>Revisión de enlaces y contenido</li></ul><div class="card-fit"><strong>Se cotiza</strong> según tamaño y estado de la web.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20renovar%20mi%20p%C3%A1gina%20web." target="_blank" rel="noopener">Cotizar renovación →</a></article>
+    <article class="service-card"><span class="service-level">Mensual</span><div class="price">$14.990 <small>CLP · al mes desde</small></div><h3>Plan de mantención</h3><p class="description">Apoyo recurrente para mantener la información de tu página al día.</p><ul class="feature-list"><li>Hasta 2 cambios pequeños al mes</li><li>Actualización de textos o imágenes</li><li>Revisión básica de enlaces</li><li>Soporte por mensaje</li></ul><div class="card-fit"><strong>No incluye:</strong> nuevas funciones ni rediseños grandes.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20me%20interesa%20un%20plan%20de%20mantenci%C3%B3n%20web." target="_blank" rel="noopener">Consultar plan →</a></article>
+  </div>
+</div></section>
+
+<section class="catalog-section" id="soporte"><div class="container">
+  <div class="catalog-head"><div class="category-icon">📱</div><div><span class="section-label">Categoría 07 · Servicio complementario</span><h2>Soporte tecnológico</h2><p>Apoyo y evaluación básica para dispositivos. Los trabajos se realizan según el modelo, la falla y la disponibilidad de repuestos.</p></div></div>
+  <div class="service-grid">
+    <article class="service-card"><span class="service-level">Evaluación</span><div class="price">$5.000 <small>CLP · desde</small></div><h3>Revisión básica</h3><p class="description">Evaluación inicial para orientar sobre un problema de funcionamiento.</p><ul class="feature-list"><li>Descripción de la falla</li><li>Revisión inicial del dispositivo</li><li>Orientación sobre posibles soluciones</li></ul><div class="card-fit"><strong>Importante:</strong> no es un diagnóstico especializado de todas las fallas.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20consultar%20por%20una%20revisi%C3%B3n%20de%20celular." target="_blank" rel="noopener">Consultar →</a></article>
+    <article class="service-card"><span class="service-level">Según evaluación</span><div class="price">Cotización <small>según trabajo</small></div><h3>Reparación básica</h3><p class="description">Reparaciones seleccionadas según experiencia, modelo y disponibilidad de componentes.</p><ul class="feature-list"><li>Evaluación previa</li><li>Presupuesto antes de intervenir</li><li>Repuestos cotizados por separado</li><li>Trabajo acordado con el cliente</li></ul><div class="card-fit"><strong>Servicio secundario</strong> de MYREM TECH.</div><a class="card-link" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n." target="_blank" rel="noopener">Consultar reparación →</a></article>
+  </div>
+</div></section>
+
+<section class="section process" id="proceso"><div class="container">
+  <div class="section-heading reveal"><span class="section-label">Cómo trabajamos</span><h2>De la idea a una solución digital.</h2><p>Un proceso claro para que sepas qué se hará, cuánto costará y qué recibirás.</p></div>
+  <div class="steps-grid">
+    <article class="step"><div class="step-num">01</div><h3>Nos cuentas tu idea</h3><p>Explícanos qué necesitas o qué tarea te gustaría simplificar.</p></article>
+    <article class="step"><div class="step-num">02</div><h3>Recibes una propuesta</h3><p>Definimos funciones, alcance, precio y plazo estimado.</p></article>
+    <article class="step"><div class="step-num">03</div><h3>Desarrollamos</h3><p>Construimos la solución y revisamos los detalles acordados.</p></article>
+    <article class="step"><div class="step-num">04</div><h3>Entregamos</h3><p>Probamos y publicamos o entregamos el proyecto según lo acordado.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="condiciones"><div class="container">
+  <div class="section-heading reveal"><span class="section-label">Antes de contratar</span><h2>Condiciones transparentes.</h2><p>Queremos que sepas qué incluye cada servicio y cuáles son los costos externos antes de comenzar.</p></div>
+  <div class="policy-grid">
+    <article class="policy-card"><h3>🌐 Dominio y hosting</h3><p>El dominio y alojamiento web no están incluidos, salvo que la cotización lo indique. El cliente los contrata y renueva directamente a su nombre. MYREM TECH puede orientar y apoyar con la configuración y publicación.</p></article>
+    <article class="policy-card"><h3>🧾 Cotización y alcance</h3><p>Los precios publicados son valores iniciales. El precio final depende de las funciones, contenido, integraciones y complejidad. El alcance se confirma antes de comenzar.</p></article>
+    <article class="policy-card"><h3>💳 Pago y entrega</h3><p>La forma de pago y los hitos se acuerdan por escrito antes del desarrollo. Los avances pueden revisarse durante el proceso; la entrega final se realiza según las condiciones acordadas.</p></article>
+    <article class="policy-card"><h3>🔌 Servicios externos</h3><p>Suscripciones, APIs de pago, correo empresarial, herramientas externas, pasarelas de pago y otros costos de terceros no están incluidos automáticamente.</p></article>
+  </div>
+  <div class="note-box"><strong>¿No encuentras exactamente lo que buscas?</strong> También desarrollamos soluciones personalizadas. Cuéntanos qué quieres lograr y podemos preparar una propuesta a medida.</div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="container"><div class="contact-box reveal">
+  <span class="section-label">Hablemos de tu proyecto</span><h2>¿Qué te gustaría crear?</h2><p>Escríbenos, cuéntanos tu idea y te ayudaremos a encontrar una solución digital adecuada para tu negocio o proyecto.</p>
+  <a class="btn" href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20cotizar%20un%20proyecto%20digital." target="_blank" rel="noopener">💬 Cotizar por WhatsApp</a>
+</div></div></section>
+</main>
+<footer><div class="container footer"><div class="footer-brand">MYREM TECH</div><div class="footer-copy">© <span id="year"></span> MYREM TECH · Desarrollo de soluciones digitales</div></div></footer>
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+const menuButton=document.getElementById("menuButton"),navLinks=document.getElementById("navLinks");
+menuButton.addEventListener("click",()=>{const open=navLinks.classList.toggle("active");menuButton.textContent=open?"✕":"☰";menuButton.setAttribute("aria-expanded",String(open));});
+document.querySelectorAll(".nav-links a").forEach(link=>link.addEventListener("click",()=>{navLinks.classList.remove("active");menuButton.textContent="☰";menuButton.setAttribute("aria-expanded","false");}));
+const revealEls=document.querySelectorAll(".reveal");
+if("IntersectionObserver" in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}}),{threshold:.12});revealEls.forEach(el=>observer.observe(el));}else{revealEls.forEach(el=>el.classList.add("visible"));}
+</script>
+</body>
+</html>
