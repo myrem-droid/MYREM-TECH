@@ -1,36 +1,34 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MYREM TECH | Tecnología y soluciones digitales</title>
+    <title>MYREM TECH | Tecnología que te ayuda</title>
 
-    <meta name="description" content="MYREM TECH. Reparación de celulares, desarrollo web y soluciones tecnológicas.">
+    <meta name="description" content="Reparación de celulares y creación de páginas web para personas y pequeños negocios.">
 
-    <meta name="theme-color" content="#080b0a">
+    <meta name="theme-color" content="#f7f8f4">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #080b0a;
-            --bg-secondary: #0d1210;
-            --card: #111815;
-            --card-hover: #17211c;
-
-            --green: #9cff6b;
-            --green-dark: #5fbd40;
-
-            --text: #f0f5f1;
-            --muted: #8c9a91;
-
-            --border: rgba(156, 255, 107, 0.12);
-
-            --radius: 20px;
+            --background: #f7f8f4;
+            --white: #ffffff;
+            --blue: #315eaa;
+            --blue-dark: #244982;
+            --blue-light: #eaf1ff;
+            --green: #d9f5b8;
+            --green-dark: #477b2e;
+            --text: #202b3b;
+            --muted: #687587;
+            --border: #e5e9ee;
+            --radius: 22px;
         }
 
         * {
@@ -44,17 +42,15 @@
         }
 
         body {
-            background: var(--bg);
+            background: var(--background);
             color: var(--text);
-
-            font-family: "Inter", sans-serif;
-
+            font-family: "DM Sans", sans-serif;
             overflow-x: hidden;
         }
 
         a {
-            text-decoration: none;
             color: inherit;
+            text-decoration: none;
         }
 
         button {
@@ -63,23 +59,23 @@
 
         .container {
             width: min(1120px, 90%);
-            margin: 0 auto;
+            margin: auto;
         }
 
-        /* NAVBAR */
+        /* HEADER */
 
-        .navbar {
+        header {
             position: sticky;
             top: 0;
-            z-index: 1000;
+            z-index: 100;
 
-            background: rgba(8, 11, 10, 0.88);
-            backdrop-filter: blur(18px);
+            background: rgba(247, 248, 244, 0.94);
+            backdrop-filter: blur(15px);
 
-            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid var(--border);
         }
 
-        .nav-content {
+        .nav {
             height: 76px;
 
             display: flex;
@@ -93,70 +89,67 @@
             gap: 11px;
         }
 
-        .logo-symbol {
-            width: 38px;
-            height: 38px;
+        .logo-icon {
+            width: 42px;
+            height: 42px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            place-items: center;
 
-            background: var(--green);
-            color: #071006;
+            background: var(--blue);
+            color: white;
 
-            border-radius: 11px;
+            border-radius: 14px;
 
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 22px;
+            font-family: "Manrope", sans-serif;
+            font-size: 23px;
             font-weight: 800;
         }
 
-        .logo-text {
-            font-family: "Space Grotesk", sans-serif;
+        .logo-name {
+            font-family: "Manrope", sans-serif;
             font-size: 19px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: -0.7px;
         }
 
-        .logo-text span {
-            color: var(--green);
+        .logo-name span {
+            color: var(--blue);
         }
 
         .nav-links {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 30px;
         }
 
         .nav-links a {
             color: var(--muted);
-            font-size: 13px;
-            font-weight: 500;
-
-            transition: 0.2s;
+            font-size: 14px;
+            font-weight: 600;
         }
 
         .nav-links a:hover {
-            color: var(--green);
+            color: var(--blue);
         }
 
-        .nav-contact {
-            padding: 11px 17px;
+        .nav-links .nav-cta {
+            padding: 12px 19px;
 
-            border: 1px solid var(--border);
-            border-radius: 10px;
+            background: var(--blue);
+            color: white;
 
-            color: var(--green) !important;
+            border-radius: 12px;
         }
 
         .menu-button {
             display: none;
 
-            background: none;
             border: none;
+            background: none;
 
             color: var(--text);
-            font-size: 25px;
+            font-size: 27px;
 
             cursor: pointer;
         }
@@ -164,105 +157,69 @@
         /* HERO */
 
         .hero {
-            position: relative;
-
-            padding: 115px 0 105px;
-
-            overflow: hidden;
+            padding: 90px 0 75px;
         }
 
-        .hero::before {
-            content: "";
-
-            position: absolute;
-
-            width: 600px;
-            height: 600px;
-
-            top: -220px;
-            right: -100px;
-
-            background: radial-gradient(
-                circle,
-                rgba(95, 189, 64, 0.12),
-                transparent 70%
-            );
-
-            pointer-events: none;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-
+        .hero-grid {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
-
             align-items: center;
-            gap: 60px;
+            gap: 65px;
         }
 
-        .eyebrow {
+        .hero-label {
             display: inline-flex;
             align-items: center;
             gap: 9px;
 
-            padding: 9px 13px;
+            padding: 10px 15px;
 
-            background: rgba(156, 255, 107, 0.06);
-            border: 1px solid var(--border);
+            background: var(--green);
+            color: #355725;
 
             border-radius: 100px;
 
-            color: var(--green);
-
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
         }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
+        .hero-label span {
+            font-size: 16px;
+        }
 
-            background: var(--green);
-            border-radius: 50%;
-
-            box-shadow: 0 0 12px var(--green);
+        h1, h2, h3 {
+            font-family: "Manrope", sans-serif;
         }
 
         .hero h1 {
-            margin-top: 27px;
+            margin-top: 25px;
 
-            font-family: "Space Grotesk", sans-serif;
-
-            font-size: clamp(42px, 6vw, 72px);
-            line-height: 1.04;
-            letter-spacing: -4px;
+            font-size: clamp(42px, 5.5vw, 67px);
+            line-height: 1.08;
+            letter-spacing: -3px;
         }
 
         .hero h1 span {
-            color: var(--green);
+            color: var(--blue);
         }
 
         .hero-description {
-            max-width: 490px;
+            max-width: 500px;
 
-            margin-top: 25px;
+            margin-top: 23px;
 
             color: var(--muted);
 
-            font-size: 15px;
-            line-height: 1.9;
+            font-size: 17px;
+            line-height: 1.8;
         }
 
         .hero-buttons {
             display: flex;
-            align-items: center;
-            gap: 14px;
+            flex-wrap: wrap;
+            gap: 13px;
 
-            margin-top: 34px;
+            margin-top: 31px;
         }
 
         .button {
@@ -271,266 +228,249 @@
             justify-content: center;
             gap: 10px;
 
-            padding: 15px 22px;
+            padding: 15px 21px;
 
-            border-radius: 12px;
+            border-radius: 13px;
 
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 700;
 
-            transition: 0.25s;
+            transition: 0.2s;
         }
 
         .button-primary {
-            background: var(--green);
-            color: #081006;
+            background: var(--blue);
+            color: white;
         }
 
         .button-primary:hover {
-            background: #b6ff91;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(156, 255, 107, 0.12);
+            background: var(--blue-dark);
+            transform: translateY(-2px);
         }
 
         .button-secondary {
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: white;
+            border: 1px solid var(--border);
             color: var(--text);
         }
 
         .button-secondary:hover {
-            border-color: var(--green);
-            color: var(--green);
+            border-color: var(--blue);
+            color: var(--blue);
         }
 
-        /* HERO VISUAL */
+        .hero-note {
+            margin-top: 22px;
+
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* HERO IMAGE CARD */
 
         .hero-visual {
             position: relative;
 
             min-height: 390px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            place-items: center;
         }
 
-        .visual-glow {
+        .visual-background {
             position: absolute;
 
-            width: 320px;
-            height: 320px;
+            width: 340px;
+            height: 340px;
 
-            background: radial-gradient(
-                circle,
-                rgba(156, 255, 107, 0.13),
-                transparent 70%
-            );
-
-            filter: blur(20px);
+            background: #e5edff;
+            border-radius: 50%;
         }
 
-        .visual-card {
+        .phone-card {
             position: relative;
             z-index: 2;
 
-            width: 100%;
-            max-width: 380px;
+            width: 260px;
+            padding: 20px;
 
-            padding: 27px;
+            background: white;
 
-            background: linear-gradient(
-                145deg,
-                #17201b,
-                #0c110e
-            );
+            border: 1px solid #e8edf5;
+            border-radius: 28px;
 
-            border: 1px solid rgba(156, 255, 107, 0.15);
+            box-shadow: 0 25px 70px rgba(45, 77, 130, 0.12);
 
-            border-radius: 24px;
-
-            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.35);
-
-            transform: rotate(-2deg);
+            transform: rotate(-5deg);
         }
 
-        .visual-header {
+        .phone-top {
             display: flex;
+            justify-content: space-between;
             align-items: center;
-            justify-content: space-between;
 
-            padding-bottom: 22px;
-
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .visual-label {
             color: var(--muted);
-
-            font-size: 10px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-        }
-
-        .visual-version {
-            color: var(--green);
             font-size: 11px;
-        }
-
-        .visual-code {
-            margin-top: 25px;
-
-            font-family: monospace;
-            font-size: 13px;
-            line-height: 2.2;
-        }
-
-        .code-muted {
-            color: #63766a;
-        }
-
-        .code-green {
-            color: var(--green);
-        }
-
-        .code-white {
-            color: #e3eee6;
-        }
-
-        .visual-progress {
-            height: 5px;
-
-            margin-top: 25px;
-
-            background: #202c24;
-            border-radius: 10px;
-
-            overflow: hidden;
-        }
-
-        .visual-progress span {
-            display: block;
-
-            width: 78%;
-            height: 100%;
-
-            background: var(--green);
-            border-radius: 10px;
-        }
-
-        .visual-footer {
-            display: flex;
-            justify-content: space-between;
-
-            margin-top: 13px;
-
-            color: var(--muted);
-            font-size: 10px;
-        }
-
-        .floating-badge {
-            position: absolute;
-            z-index: 3;
-
-            padding: 13px 17px;
-
-            background: #121a15;
-
-            border: 1px solid var(--border);
-            border-radius: 14px;
-
-            color: var(--green);
-
-            font-size: 12px;
-            font-weight: 600;
-
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .badge-one {
-            top: 50px;
-            right: -10px;
-        }
-
-        .badge-two {
-            bottom: 45px;
-            left: -10px;
-        }
-
-        /* STATS */
-
-        .stats {
-            padding: 28px 0;
-
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat strong {
-            display: block;
-
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 24px;
             font-weight: 700;
         }
 
-        .stat span {
-            display: block;
+        .phone-screen {
+            height: 230px;
 
-            margin-top: 7px;
+            margin-top: 18px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+
+            background: #edf3ff;
+            border-radius: 19px;
+        }
+
+        .phone-emoji {
+            font-size: 65px;
+        }
+
+        .phone-screen strong {
+            font-family: "Manrope", sans-serif;
+            font-size: 17px;
+        }
+
+        .phone-screen span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .phone-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            margin-top: 17px;
+
+            color: var(--green-dark);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .floating-note {
+            position: absolute;
+            z-index: 3;
+
+            padding: 14px 17px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+            border-radius: 15px;
+
+            box-shadow: 0 12px 35px rgba(40, 60, 90, 0.08);
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .note-one {
+            top: 45px;
+            right: 0;
+        }
+
+        .note-two {
+            bottom: 42px;
+            left: 0;
+        }
+
+        /* TRUST */
+
+        .trust {
+            padding: 27px 0;
+
+            background: white;
+
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .trust-icon {
+            width: 39px;
+            height: 39px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--blue-light);
+            border-radius: 12px;
+
+            font-size: 18px;
+        }
+
+        .trust-item strong {
+            display: block;
+            font-size: 13px;
+        }
+
+        .trust-item span {
+            display: block;
+            margin-top: 4px;
 
             color: var(--muted);
             font-size: 11px;
         }
 
-        /* SECTION */
+        /* SECTIONS */
 
         section {
             scroll-margin-top: 90px;
         }
 
         .section {
-            padding: 105px 0;
+            padding: 90px 0;
         }
 
         .section-heading {
-            max-width: 600px;
-            margin-bottom: 48px;
+            max-width: 610px;
+            margin-bottom: 42px;
         }
 
-        .section-tag {
-            color: var(--green);
+        .section-label {
+            color: var(--blue);
 
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
         }
 
         .section-heading h2 {
-            margin-top: 16px;
+            margin-top: 15px;
 
-            font-family: "Space Grotesk", sans-serif;
-
-            font-size: clamp(32px, 4vw, 48px);
-            letter-spacing: -2px;
-            line-height: 1.15;
+            font-size: clamp(32px, 4vw, 47px);
+            line-height: 1.2;
+            letter-spacing: -1.8px;
         }
 
         .section-heading p {
-            margin-top: 18px;
+            margin-top: 17px;
 
             color: var(--muted);
 
-            font-size: 14px;
+            font-size: 15px;
             line-height: 1.8;
         }
 
@@ -543,58 +483,54 @@
         }
 
         .service-card {
-            position: relative;
+            padding: 32px;
 
-            padding: 34px;
+            background: white;
 
-            background: var(--card);
-
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
 
-            transition: 0.3s;
+            transition: 0.25s;
         }
 
         .service-card:hover {
-            background: var(--card-hover);
-
-            border-color: var(--border);
-
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 45px rgba(40, 60, 90, 0.07);
         }
 
         .service-icon {
-            width: 52px;
-            height: 52px;
+            width: 55px;
+            height: 55px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            place-items: center;
 
-            background: rgba(156, 255, 107, 0.08);
+            background: var(--blue-light);
+            border-radius: 16px;
 
-            border: 1px solid var(--border);
-            border-radius: 15px;
-
-            color: var(--green);
-
-            font-size: 23px;
+            font-size: 26px;
         }
 
         .service-card h3 {
-            margin-top: 26px;
-
-            font-family: "Space Grotesk", sans-serif;
+            margin-top: 23px;
             font-size: 23px;
         }
 
         .service-card p {
-            margin-top: 14px;
+            margin-top: 13px;
 
             color: var(--muted);
 
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.8;
+        }
+
+        .service-examples {
+            margin-top: 17px;
+
+            color: #526176;
+            font-size: 13px;
+            line-height: 1.9;
         }
 
         .service-link {
@@ -602,62 +538,57 @@
             align-items: center;
             gap: 8px;
 
-            margin-top: 26px;
+            margin-top: 24px;
 
-            color: var(--green);
+            color: var(--blue);
 
-            font-size: 12px;
-            font-weight: 700;
+            font-size: 14px;
+            font-weight: 800;
         }
 
-        /* CATALOG */
+        /* HOW IT WORKS */
 
-        .catalog-section {
-            background: var(--bg-secondary);
+        .steps-section {
+            background: #edf3ff;
         }
 
-        .catalog-box {
-            padding: 55px 30px;
-
-            background: linear-gradient(
-                135deg,
-                rgba(156, 255, 107, 0.04),
-                rgba(156, 255, 107, 0.01)
-            );
-
-            border: 1px dashed rgba(156, 255, 107, 0.2);
-            border-radius: 24px;
-
-            text-align: center;
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
         }
 
-        .catalog-symbol {
-            width: 65px;
-            height: 65px;
+        .step-card {
+            padding: 27px;
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
 
-            margin: 0 auto 24px;
-
-            background: rgba(156, 255, 107, 0.08);
-
-            border-radius: 20px;
-
-            color: var(--green);
-            font-size: 28px;
+            border: 1px solid rgba(49, 94, 170, 0.09);
+            border-radius: 19px;
         }
 
-        .catalog-box h3 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 25px;
+        .step-number {
+            width: 39px;
+            height: 39px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--blue);
+            color: white;
+
+            border-radius: 12px;
+
+            font-weight: 800;
         }
 
-        .catalog-box p {
-            max-width: 450px;
+        .step-card h3 {
+            margin-top: 20px;
+            font-size: 19px;
+        }
 
-            margin: 15px auto 0;
+        .step-card p {
+            margin-top: 11px;
 
             color: var(--muted);
 
@@ -665,154 +596,42 @@
             line-height: 1.8;
         }
 
-        .catalog-status {
-            display: inline-block;
+        /* CATALOG */
 
-            margin-top: 25px;
-            padding: 9px 15px;
+        .catalog-box {
+            padding: 50px 25px;
 
-            background: rgba(156, 255, 107, 0.07);
-
-            border-radius: 100px;
-
-            color: var(--green);
-
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        /* ABOUT */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.8fr 1.2fr;
-            gap: 70px;
-
-            align-items: center;
-        }
-
-        .about-visual {
-            min-height: 290px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: var(--card);
+            background: white;
 
             border: 1px solid var(--border);
             border-radius: 24px;
-        }
-
-        .about-logo {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 60px;
-            font-weight: 800;
-            letter-spacing: -5px;
-        }
-
-        .about-logo span {
-            color: var(--green);
-        }
-
-        .about-content h2 {
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 38px;
-            letter-spacing: -2px;
-        }
-
-        .about-content p {
-            margin-top: 20px;
-
-            color: var(--muted);
-
-            font-size: 14px;
-            line-height: 1.9;
-        }
-
-        .about-values {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-
-            margin-top: 25px;
-        }
-
-        .value-tag {
-            padding: 10px 13px;
-
-            background: var(--card);
-
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 9px;
-
-            color: #c5d0c8;
-
-            font-size: 11px;
-        }
-
-        /* CONTACT */
-
-        .contact-section {
-            padding: 85px 0;
-        }
-
-        .contact-box {
-            position: relative;
-
-            padding: 65px 40px;
-
-            background: linear-gradient(
-                135deg,
-                #17251a,
-                #0d130f
-            );
-
-            border: 1px solid var(--border);
-            border-radius: 26px;
 
             text-align: center;
-
-            overflow: hidden;
         }
 
-        .contact-box::before {
-            content: "";
+        .catalog-icon {
+            width: 65px;
+            height: 65px;
 
-            position: absolute;
+            display: grid;
+            place-items: center;
 
-            width: 400px;
-            height: 400px;
+            margin: 0 auto 22px;
 
-            top: -250px;
-            left: 50%;
+            background: var(--green);
+            border-radius: 20px;
 
-            transform: translateX(-50%);
-
-            background: radial-gradient(
-                circle,
-                rgba(156, 255, 107, 0.12),
-                transparent 70%
-            );
+            font-size: 29px;
         }
 
-        .contact-box h2 {
-            position: relative;
-
-            font-family: "Space Grotesk", sans-serif;
-
-            font-size: clamp(32px, 5vw, 48px);
-            letter-spacing: -2px;
+        .catalog-box h3 {
+            font-size: 25px;
         }
 
-        .contact-box p {
-            position: relative;
+        .catalog-box p {
+            max-width: 470px;
 
-            max-width: 480px;
-
-            margin: 20px auto 30px;
+            margin: 14px auto 0;
 
             color: var(--muted);
 
@@ -820,16 +639,123 @@
             line-height: 1.8;
         }
 
+        .catalog-status {
+            display: inline-block;
+
+            margin-top: 24px;
+            padding: 10px 15px;
+
+            background: #f0f5e9;
+            color: var(--green-dark);
+
+            border-radius: 100px;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-card {
+            min-height: 270px;
+
+            display: grid;
+            place-items: center;
+
+            background: var(--green);
+            border-radius: 25px;
+        }
+
+        .about-logo {
+            font-family: "Manrope", sans-serif;
+            font-size: 53px;
+            font-weight: 800;
+            letter-spacing: -4px;
+        }
+
+        .about-logo span {
+            color: var(--blue);
+        }
+
+        .about-content h2 {
+            margin-top: 15px;
+
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+        }
+
+        .about-content p {
+            margin-top: 18px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            padding: 70px 0 90px;
+        }
+
+        .contact-box {
+            padding: 60px 30px;
+
+            background: var(--blue);
+            color: white;
+
+            border-radius: 27px;
+
+            text-align: center;
+        }
+
+        .contact-box .section-label {
+            color: #d7e5ff;
+        }
+
+        .contact-box h2 {
+            margin-top: 15px;
+
+            font-size: clamp(32px, 5vw, 47px);
+            letter-spacing: -1.8px;
+        }
+
+        .contact-box p {
+            max-width: 500px;
+
+            margin: 18px auto 28px;
+
+            color: #e0eaff;
+
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
         .contact-box .button {
-            position: relative;
+            background: white;
+            color: var(--blue);
+        }
+
+        .contact-box .button:hover {
+            background: var(--green);
         }
 
         /* FOOTER */
 
         footer {
-            padding: 30px 0;
+            padding: 28px 0;
 
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: white;
+            border-top: 1px solid var(--border);
         }
 
         .footer-content {
@@ -839,61 +765,67 @@
             gap: 20px;
         }
 
-        .footer-copy {
-            color: var(--muted);
-            font-size: 11px;
+        .footer-brand {
+            font-family: "Manrope", sans-serif;
+            font-size: 14px;
+            font-weight: 800;
         }
 
-        .footer-brand {
-            color: var(--green);
+        .footer-copy {
+            color: var(--muted);
+            font-size: 12px;
+        }
 
-            font-family: "Space Grotesk", sans-serif;
-            font-size: 13px;
-            font-weight: 700;
+        /* ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+
+            transition: 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
         }
 
         /* MOBILE */
 
         @media (max-width: 850px) {
-
-            .hero-content {
+            .hero-grid {
                 grid-template-columns: 1fr;
                 gap: 25px;
             }
 
             .hero {
-                padding: 85px 0 70px;
+                padding: 65px 0;
             }
 
             .hero-visual {
                 min-height: 350px;
             }
 
-            .hero h1 {
-                letter-spacing: -2.5px;
-            }
-
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 35px;
+                gap: 30px;
             }
 
-            .about-visual {
+            .about-card {
                 min-height: 220px;
-            }
-
-            .about-logo {
-                font-size: 50px;
-            }
-
-            .about-content h2 {
-                font-size: 32px;
             }
         }
 
         @media (max-width: 650px) {
-
-            .nav-content {
+            .nav {
                 height: 68px;
             }
 
@@ -913,10 +845,9 @@
                 align-items: stretch;
                 gap: 0;
 
-                padding: 15px 5% 22px;
+                padding: 12px 5% 22px;
 
-                background: #0b100d;
-
+                background: var(--background);
                 border-bottom: 1px solid var(--border);
             }
 
@@ -928,26 +859,22 @@
                 padding: 15px 0;
             }
 
-            .nav-contact {
-                text-align: center;
+            .nav-links .nav-cta {
                 margin-top: 8px;
-            }
-
-            .hero {
-                padding: 65px 0 55px;
+                text-align: center;
             }
 
             .hero h1 {
                 font-size: 43px;
+                letter-spacing: -2px;
             }
 
             .hero-description {
-                font-size: 13px;
+                font-size: 15px;
             }
 
             .hero-buttons {
                 flex-direction: column;
-                align-items: stretch;
             }
 
             .button {
@@ -958,47 +885,48 @@
                 min-height: 320px;
             }
 
-            .visual-card {
-                padding: 22px;
+            .visual-background {
+                width: 270px;
+                height: 270px;
             }
 
-            .badge-one {
-                right: -3px;
-                top: 25px;
+            .phone-card {
+                width: 230px;
             }
 
-            .badge-two {
-                left: -3px;
-                bottom: 25px;
+            .phone-screen {
+                height: 190px;
             }
 
-            .stats-grid {
-                gap: 15px;
+            .note-one {
+                right: 0;
+                top: 20px;
             }
 
-            .stat strong {
-                font-size: 20px;
+            .note-two {
+                left: 0;
+                bottom: 20px;
             }
 
-            .stat span {
-                font-size: 10px;
-                line-height: 1.5;
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .trust-item {
+                justify-content: flex-start;
             }
 
             .section {
-                padding: 75px 0;
-            }
-
-            .section-heading {
-                margin-bottom: 32px;
+                padding: 70px 0;
             }
 
             .section-heading h2 {
                 font-size: 34px;
-                letter-spacing: -1.5px;
             }
 
-            .services-grid {
+            .services-grid,
+            .steps-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -1010,12 +938,12 @@
                 padding: 40px 22px;
             }
 
-            .catalog-box h3 {
-                font-size: 22px;
+            .about-content h2 {
+                font-size: 32px;
             }
 
             .contact-box {
-                padding: 48px 22px;
+                padding: 45px 22px;
             }
 
             .contact-box h2 {
@@ -1027,689 +955,593 @@
                 text-align: center;
             }
         }
-
-        /* ANIMATION */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(25px);
-
-            transition:
-                opacity 0.7s ease,
-                transform 0.7s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
-
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
     </style>
 </head>
 
 <body>
 
-    <!-- NAVBAR -->
+<header>
+    <div class="container nav">
 
-    <header class="navbar">
+        <a href="#inicio" class="logo">
+            <div class="logo-icon">M</div>
 
-        <div class="container nav-content">
-
-            <a href="#inicio" class="logo">
-
-                <div class="logo-symbol">
-                    M
-                </div>
-
-                <div class="logo-text">
-                    MYREM<span>TECH</span>
-                </div>
-
-            </a>
-
-            <button
-                class="menu-button"
-                id="menuButton"
-                aria-label="Abrir menú"
-                aria-expanded="false"
-            >
-                ☰
-            </button>
-
-            <nav class="nav-links" id="navLinks">
-
-                <a href="#inicio">Inicio</a>
-
-                <a href="#servicios">Servicios</a>
-
-                <a href="#catalogo">Catálogo</a>
-
-                <a href="#nosotros">Nosotros</a>
-
-                <a href="#contacto" class="nav-contact">
-                    Contactar
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-    <!-- HERO -->
-
-    <main>
-
-        <section class="hero" id="inicio">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <div class="eyebrow">
-
-                        <span class="status-dot"></span>
-
-                        Tecnología · Reparación · Desarrollo
-
-                    </div>
-
-                    <h1>
-                        Tecnología<br>
-                        para un mundo<br>
-                        <span>más inteligente.</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Soluciones tecnológicas, reparación de dispositivos
-                        y desarrollo digital. Transformamos ideas y problemas
-                        en soluciones funcionales.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#servicios" class="button button-primary">
-
-                            Explorar servicios
-
-                            <span>↗</span>
-
-                        </a>
-
-                        <a href="#contacto" class="button button-secondary">
-
-                            Contactar
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <div class="hero-visual">
-
-                    <div class="visual-glow"></div>
-
-                    <div class="floating-badge badge-one">
-                        ⚡ MYREM SYSTEMS
-                    </div>
-
-                    <div class="visual-card">
-
-                        <div class="visual-header">
-
-                            <span class="visual-label">
-                                DIGITAL WORKSPACE
-                            </span>
-
-                            <span class="visual-version">
-                                v1.0
-                            </span>
-
-                        </div>
-
-                        <div class="visual-code">
-
-                            <div class="code-muted">
-                                // MYREM TECH
-                            </div>
-
-                            <div>
-                                <span class="code-green">const</span>
-                                <span class="code-white"> future = {</span>
-                            </div>
-
-                            <div>
-                                &nbsp;&nbsp;<span class="code-green">technology</span>:
-                                <span class="code-white">"accessible"</span>,
-                            </div>
-
-                            <div>
-                                &nbsp;&nbsp;<span class="code-green">solutions</span>:
-                                <span class="code-white">"smart"</span>,
-                            </div>
-
-                            <div>
-                                &nbsp;&nbsp;<span class="code-green">innovation</span>:
-                                <span class="code-white">true</span>
-                            </div>
-
-                            <div class="code-white">
-                                };
-                            </div>
-
-                            <br>
-
-                            <div class="code-green">
-                                // SYSTEM READY_
-                            </div>
-
-                        </div>
-
-                        <div class="visual-progress">
-                            <span></span>
-                        </div>
-
-                        <div class="visual-footer">
-
-                            <span>MYREM CORE</span>
-
-                            <span>ONLINE</span>
-
-                        </div>
-
-                    </div>
-
-                    <div class="floating-badge badge-two">
-                        ● DIGITAL SOLUTIONS
-                    </div>
-
-                </div>
-
+            <div class="logo-name">
+                MYREM <span>TECH</span>
             </div>
+        </a>
 
-        </section>
+        <button
+            class="menu-button"
+            id="menuButton"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
 
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#contacto" class="nav-cta">Contáctanos</a>
+        </nav>
 
-        <!-- STATS -->
+    </div>
+</header>
 
-        <section class="stats">
+<main>
 
-            <div class="container stats-grid">
+    <!-- PRESENTACIÓN -->
 
-                <div class="stat">
+    <section class="hero" id="inicio">
+        <div class="container hero-grid">
 
-                    <strong>01</strong>
+            <div>
 
-                    <span>Soluciones tecnológicas</span>
-
+                <div class="hero-label">
+                    <span>✦</span>
+                    Tecnología cercana y sencilla
                 </div>
 
-                <div class="stat">
-
-                    <strong>02</strong>
-
-                    <span>Reparación y desarrollo</span>
-
-                </div>
-
-                <div class="stat">
-
-                    <strong>∞</strong>
-
-                    <span>Ideas por desarrollar</span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- SERVICES -->
-
-        <section class="section" id="servicios">
-
-            <div class="container">
-
-                <div class="section-heading reveal">
-
-                    <span class="section-tag">
-                        Lo que hacemos
-                    </span>
-
-                    <h2>
-                        Tecnología que<br>
-                        resuelve problemas.
-                    </h2>
-
-                    <p>
-                        Trabajamos en soluciones prácticas para dispositivos,
-                        negocios y proyectos digitales.
-                    </p>
-
-                </div>
-
-
-                <div class="services-grid">
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-                            ◈
-                        </div>
-
-                        <h3>Reparación tecnológica</h3>
-
-                        <p>
-                            Mantenimiento y reparación de dispositivos.
-                            Trabajamos para recuperar su funcionamiento
-                            y extender su vida útil.
-                        </p>
-
-                        <a href="#catalogo" class="service-link">
-
-                            Ver servicios
-
-                            <span>→</span>
-
-                        </a>
-
-                    </article>
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-                            ⌘
-                        </div>
-
-                        <h3>Desarrollo web</h3>
-
-                        <p>
-                            Creamos páginas web modernas para negocios,
-                            emprendimientos y proyectos personales.
-                        </p>
-
-                        <a href="#catalogo" class="service-link">
-
-                            Ver servicios
-
-                            <span>→</span>
-
-                        </a>
-
-                    </article>
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-                            ⚙
-                        </div>
-
-                        <h3>Soluciones digitales</h3>
-
-                        <p>
-                            Herramientas digitales, sistemas sencillos
-                            y soluciones personalizadas para mejorar
-                            procesos.
-                        </p>
-
-                        <a href="#contacto" class="service-link">
-
-                            Consultar
-
-                            <span>→</span>
-
-                        </a>
-
-                    </article>
-
-
-                    <article class="service-card reveal">
-
-                        <div class="service-icon">
-                            ✳
-                        </div>
-
-                        <h3>Proyectos tecnológicos</h3>
-
-                        <p>
-                            Exploramos nuevas ideas, prototipos y
-                            herramientas que combinan programación
-                            y tecnología.
-                        </p>
-
-                        <a href="#contacto" class="service-link">
-
-                            Conocer más
-
-                            <span>→</span>
-
-                        </a>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CATALOG -->
-
-        <section class="section catalog-section" id="catalogo">
-
-            <div class="container">
-
-                <div class="section-heading reveal">
-
-                    <span class="section-tag">
-                        Catálogo
-                    </span>
-
-                    <h2>
-                        Encuentra la<br>
-                        solución que necesitas.
-                    </h2>
-
-                    <p>
-                        Estamos preparando nuestro catálogo de servicios
-                        y soluciones tecnológicas.
-                    </p>
-
-                </div>
-
-
-                <div class="catalog-box reveal">
-
-                    <div class="catalog-symbol">
-                        ◇
-                    </div>
-
-                    <h3>Estamos preparando algo nuevo.</h3>
-
-                    <p>
-                        Próximamente podrás explorar nuestros servicios,
-                        conocer sus características y solicitar una
-                        cotización personalizada.
-                    </p>
-
-                    <div class="catalog-status">
-                        Catálogo en desarrollo
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ABOUT -->
-
-        <section class="section" id="nosotros">
-
-            <div class="container about-grid">
-
-                <div class="about-visual reveal">
-
-                    <div class="about-logo">
-                        MYREM<span>.</span>
-                    </div>
-
-                </div>
-
-
-                <div class="about-content reveal">
-
-                    <span class="section-tag">
-                        Sobre MYREM
-                    </span>
-
-                    <h2>
-                        Construimos soluciones.
-                        No solo tecnología.
-                    </h2>
-
-                    <p>
-                        MYREM TECH nace de la pasión por la tecnología,
-                        la programación y la innovación.
-
-                        Nuestro objetivo es ofrecer soluciones accesibles,
-                        funcionales y modernas para personas y negocios.
-                    </p>
-
-                    <p>
-                        Desde la reparación de dispositivos hasta el
-                        desarrollo de experiencias digitales, buscamos
-                        convertir cada desafío en una oportunidad.
-                    </p>
-
-                    <div class="about-values">
-
-                        <span class="value-tag">
-                            Tecnología
-                        </span>
-
-                        <span class="value-tag">
-                            Innovación
-                        </span>
-
-                        <span class="value-tag">
-                            Desarrollo
-                        </span>
-
-                        <span class="value-tag">
-                            Soluciones
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- CONTACT -->
-
-        <section class="contact-section" id="contacto">
-
-            <div class="container">
-
-                <div class="contact-box reveal">
-
-                    <span class="section-tag">
-                        Contacto
-                    </span>
-
-                    <h2>
-                        ¿Tienes un proyecto<br>
-                        en mente?
-                    </h2>
-
-                    <p>
-                        Cuéntanos qué necesitas. Podemos ayudarte
-                        a encontrar una solución tecnológica para
-                        tu dispositivo, negocio o proyecto.
-                    </p>
+                <h1>
+                    ¿Necesitas ayuda<br>
+                    con tu <span>tecnología?</span>
+                </h1>
+
+                <p class="hero-description">
+                    Reparamos celulares y creamos páginas web
+                    para personas y pequeños negocios.
+                    Te ayudamos a encontrar una solución
+                    sin complicarte.
+                </p>
+
+                <div class="hero-buttons">
 
                     <a
-                        href="https://wa.me/569XXXXXXXX"
+                        href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20necesito%20ayuda%20con%20mi%20celular."
                         class="button button-primary"
-                        id="whatsappButton"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
+                        Quiero reparar mi celular →
+                    </a>
 
-                        Contactar por WhatsApp
-
-                        <span>↗</span>
-
+                    <a
+                        href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20me%20interesa%20crear%20una%20p%C3%A1gina%20web."
+                        class="button button-secondary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Necesito una página web
                     </a>
 
                 </div>
 
+                <p class="hero-note">
+                    ¿No sabes qué necesita tu dispositivo?
+                    Escríbenos y cuéntanos qué ocurre.
+                </p>
+
             </div>
 
-        </section>
+            <div class="hero-visual">
 
-    </main>
+                <div class="visual-background"></div>
 
+                <div class="floating-note note-one">
+                    📱 Celulares
+                </div>
 
-    <!-- FOOTER -->
+                <div class="phone-card">
 
-    <footer>
+                    <div class="phone-top">
+                        <span>MYREM TECH</span>
+                        <span>● ● ●</span>
+                    </div>
 
-        <div class="container footer-content">
+                    <div class="phone-screen">
+                        <div class="phone-emoji">📱</div>
+                        <strong>Tu tecnología, funcionando</strong>
+                        <span>Estamos aquí para ayudarte</span>
+                    </div>
 
-            <div class="footer-brand">
-                MYREM TECH
-            </div>
+                    <div class="phone-bottom">
+                        ✓ Atención cercana
+                    </div>
 
-            <div class="footer-copy">
+                </div>
 
-                © <span id="year"></span> MYREM TECH.
-
-                Tecnología con propósito.
+                <div class="floating-note note-two">
+                    💻 Páginas web
+                </div>
 
             </div>
 
         </div>
-
-    </footer>
-
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-
-        // AÑO AUTOMÁTICO
-
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+    </section>
 
 
-        // MENÚ MÓVIL
+    <!-- BENEFICIOS -->
 
-        const menuButton = document.getElementById("menuButton");
+    <section class="trust">
+        <div class="container trust-grid">
 
-        const navLinks = document.getElementById("navLinks");
+            <div class="trust-item">
+                <div class="trust-icon">💬</div>
+                <div>
+                    <strong>Atención directa</strong>
+                    <span>Habla con nosotros</span>
+                </div>
+            </div>
+
+            <div class="trust-item">
+                <div class="trust-icon">🔍</div>
+                <div>
+                    <strong>Te explicamos</strong>
+                    <span>Sin palabras complicadas</span>
+                </div>
+            </div>
+
+            <div class="trust-item">
+                <div class="trust-icon">🤝</div>
+                <div>
+                    <strong>Soluciones a tu medida</strong>
+                    <span>Según lo que necesites</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
 
 
-        menuButton.addEventListener("click", () => {
+    <!-- SERVICIOS -->
 
-            const isActive = navLinks.classList.toggle("active");
+    <section class="section" id="servicios">
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">Nuestros servicios</span>
+
+                <h2>
+                    ¿En qué podemos ayudarte?
+                </h2>
+
+                <p>
+                    Cuéntanos qué necesitas y te orientaremos
+                    para encontrar la mejor opción.
+                </p>
+
+            </div>
+
+            <div class="services-grid">
+
+                <article class="service-card reveal">
+
+                    <div class="service-icon">📱</div>
+
+                    <h3>Reparación de celulares</h3>
+
+                    <p>
+                        ¿Se rompió tu pantalla, tu celular no carga
+                        o tienes algún problema con tu dispositivo?
+                        Podemos revisar qué ocurre.
+                    </p>
+
+                    <div class="service-examples">
+                        • Cambio de pantallas<br>
+                        • Revisión de problemas de carga<br>
+                        • Mantenimiento y diagnóstico
+                    </div>
+
+                    <a
+                        href="https://wa.me/56928950768?text=Hola%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n%20de%20celular."
+                        class="service-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Consultar reparación →
+                    </a>
+
+                </article>
+
+
+                <article class="service-card reveal">
+
+                    <div class="service-icon">💻</div>
+
+                    <h3>Creación de páginas web</h3>
+
+                    <p>
+                        ¿Tienes un negocio y quieres que más personas
+                        conozcan lo que ofreces? Podemos crear una
+                        página para mostrar tus productos o servicios.
+                    </p>
+
+                    <div class="service-examples">
+                        • Páginas para negocios<br>
+                        • Catálogos de productos<br>
+                        • Sitios web personales
+                    </div>
+
+                    <a
+                        href="https://wa.me/56928950768?text=Hola%2C%20quiero%20consultar%20por%20una%20p%C3%A1gina%20web."
+                        class="service-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Quiero una página web →
+                    </a>
+
+                </article>
+
+
+                <article class="service-card reveal">
+
+                    <div class="service-icon">🛠️</div>
+
+                    <h3>Ayuda y mantenimiento</h3>
+
+                    <p>
+                        Te ayudamos a revisar problemas comunes
+                        y a mantener tus dispositivos en buenas
+                        condiciones.
+                    </p>
+
+                    <div class="service-examples">
+                        • Revisión de funcionamiento<br>
+                        • Limpieza y mantenimiento<br>
+                        • Orientación sobre problemas
+                    </div>
+
+                    <a
+                        href="https://wa.me/56928950768?text=Hola%2C%20necesito%20ayuda%20con%20mi%20dispositivo."
+                        class="service-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Necesito ayuda →
+                    </a>
+
+                </article>
+
+
+                <article class="service-card reveal">
+
+                    <div class="service-icon">✨</div>
+
+                    <h3>Soluciones para negocios</h3>
+
+                    <p>
+                        Si tienes un emprendimiento, podemos ayudarte
+                        a presentar mejor tu negocio y facilitar
+                        el contacto con tus clientes.
+                    </p>
+
+                    <div class="service-examples">
+                        • Catálogos digitales<br>
+                        • Páginas informativas<br>
+                        • Herramientas sencillas para tu negocio
+                    </div>
+
+                    <a
+                        href="https://wa.me/56928950768?text=Hola%2C%20quiero%20mejorar%20la%20presencia%20digital%20de%20mi%20negocio."
+                        class="service-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Mejorar mi negocio →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CÓMO FUNCIONA -->
+
+    <section class="section steps-section" id="como-funciona">
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">Así de sencillo</span>
+
+                <h2>
+                    Te ayudamos paso a paso.
+                </h2>
+
+                <p>
+                    No necesitas saber de tecnología.
+                    Nosotros te explicamos todo.
+                </p>
+
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step-card reveal">
+
+                    <div class="step-number">1</div>
+
+                    <h3>Cuéntanos qué necesitas</h3>
+
+                    <p>
+                        Escríbenos por WhatsApp y explícanos
+                        qué problema tienes o qué te gustaría crear.
+                    </p>
+
+                </article>
+
+                <article class="step-card reveal">
+
+                    <div class="step-number">2</div>
+
+                    <h3>Revisamos tu solicitud</h3>
+
+                    <p>
+                        Te orientamos, revisamos las opciones
+                        y te explicamos qué podemos hacer.
+                    </p>
+
+                </article>
+
+                <article class="step-card reveal">
+
+                    <div class="step-number">3</div>
+
+                    <h3>Buscamos una solución</h3>
+
+                    <p>
+                        Si estás de acuerdo con la propuesta,
+                        coordinamos el trabajo contigo.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CATÁLOGO -->
+
+    <section class="section" id="catalogo">
+        <div class="container">
+
+            <div class="section-heading reveal">
+
+                <span class="section-label">Nuestros servicios</span>
+
+                <h2>
+                    Estamos preparando nuestro catálogo.
+                </h2>
+
+                <p>
+                    Pronto podrás conocer nuestros servicios,
+                    sus precios y las opciones disponibles.
+                </p>
+
+            </div>
+
+            <div class="catalog-box reveal">
+
+                <div class="catalog-icon">🧰</div>
+
+                <h3>Muy pronto encontrarás más opciones</h3>
+
+                <p>
+                    Estamos organizando nuestros servicios
+                    para que puedas encontrar fácilmente
+                    lo que necesitas.
+                </p>
+
+                <div class="catalog-status">
+                    Catálogo en preparación
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SOBRE NOSOTROS -->
+
+    <section class="section" id="nosotros">
+        <div class="container about-grid">
+
+            <div class="about-card reveal">
+
+                <div class="about-logo">
+                    MYREM<span>.</span>
+                </div>
+
+            </div>
+
+            <div class="about-content reveal">
+
+                <span class="section-label">Sobre MYREM TECH</span>
+
+                <h2>
+                    La tecnología debería ser fácil para todos.
+                </h2>
+
+                <p>
+                    MYREM TECH nace de la pasión por la tecnología
+                    y las ganas de ayudar a las personas a resolver
+                    problemas cotidianos.
+                </p>
+
+                <p>
+                    Queremos ofrecer un servicio cercano,
+                    explicar cada proceso con claridad y crear
+                    soluciones útiles para personas y negocios.
+                </p>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACTO -->
+
+    <section class="contact-section" id="contacto">
+        <div class="container">
+
+            <div class="contact-box reveal">
+
+                <span class="section-label">Hablemos</span>
+
+                <h2>
+                    ¿Necesitas ayuda?
+                </h2>
+
+                <p>
+                    Escríbenos y cuéntanos qué necesitas.
+                    Estamos aquí para orientarte y ayudarte
+                    a encontrar una solución.
+                </p>
+
+                <a
+                    href="https://wa.me/56928950768?text=Hola%20MYREM%20TECH%2C%20quiero%20hacer%20una%20consulta."
+                    class="button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    💬 Hablar por WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+            MYREM TECH
+        </div>
+
+        <div class="footer-copy">
+            © <span id="year"></span> MYREM TECH · Tecnología cercana
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+    // AÑO AUTOMÁTICO
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    // MENÚ PARA CELULARES
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            isOpen
+        );
+
+    });
+
+
+    // CERRAR MENÚ AL TOCAR UN ENLACE
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            navLinks.classList.remove("active");
+
+            menuButton.textContent = "☰";
 
             menuButton.setAttribute(
                 "aria-expanded",
-                isActive
+                "false"
             );
-
-            menuButton.textContent = isActive ? "✕" : "☰";
 
         });
 
+    });
 
-        // CERRAR MENÚ AL SELECCIONAR
 
-        document.querySelectorAll(".nav-links a").forEach(link => {
+    // ANIMACIONES SUAVES
 
-            link.addEventListener("click", () => {
+    const elements = document.querySelectorAll(".reveal");
 
-                navLinks.classList.remove("active");
+    const observer = new IntersectionObserver(
 
-                menuButton.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+        entries => {
 
-                menuButton.textContent = "☰";
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
 
             });
 
-        });
+        },
 
+        {
+            threshold: 0.12
+        }
 
-        // ANIMACIONES AL HACER SCROLL
+    );
 
-        const revealElements = document.querySelectorAll(".reveal");
-
-
-        const observer = new IntersectionObserver(
-
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("visible");
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-
-            {
-                threshold: 0.12
-            }
-
-        );
-
-
-        revealElements.forEach(element => {
-
-            observer.observe(element);
-
-        });
-
-
-        // AVISO PARA CONFIGURAR WHATSAPP
-
-        const whatsappButton = document.getElementById(
-            "whatsappButton"
-        );
-
-
-        whatsappButton.addEventListener("click", event => {
-
-            if (whatsappButton.href.includes("XXXXXXXX")) {
-
-                event.preventDefault();
-
-                alert(
-                    "Próximamente podrás contactar con MYREM TECH por WhatsApp."
-                );
-
-            }
-
-        });
-
-    </script>
+    elements.forEach(element => {
+        observer.observe(element);
+    });
+</script>
 
 </body>
 </html>
